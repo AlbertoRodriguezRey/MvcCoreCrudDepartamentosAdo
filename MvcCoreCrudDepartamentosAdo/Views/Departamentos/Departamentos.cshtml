@@ -1,0 +1,39 @@
+﻿@model List<Departamento>
+
+<h1>
+    Lista de Departamentos
+</h1>
+<a asp-action="Create" class="btn btn-success">Crear Departamento</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Id
+            </th>
+            <th>
+                Nombre
+            </th>
+            <th>Localidad</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var departamento in Model)
+        {
+            <tr>
+                <td>
+                    @departamento.Dept_no
+                </td>
+                <td>
+                    @departamento.Dnombre
+                </td>
+                <td>
+                    @departamento.Loc
+                <td>
+                    <a asp-action="Edit" asp-route-id="@departamento.Dept_no" class="btn btn-primary">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@departamento.Dept_no" class="btn btn-danger">Borrar</a>
+                    <a asp-action="Details" asp-route-id="@departamento.Dept_no" class="btn btn-info">Detalles</a>
+                </td>
+            </tr>
+        }
+    </tbody>

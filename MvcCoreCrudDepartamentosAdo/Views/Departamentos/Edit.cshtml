@@ -1,0 +1,26 @@
+﻿@model Departamento
+@if (Model != null)
+{
+    <h1>
+        Editar Departamento
+    </h1>
+    <form method="post">
+        <label>Id</label>
+        <input type="number" name="Dept_no" class="form-control" value="@Model.Dept_no" readonly />
+        <label>Nombre</label>
+        <input type="text" name="Dnombre" class="form-control" value="@Model.Dnombre" required />
+        <label>Localidad</label>
+        <input type="text" name="Loc" class="form-control" value="@Model.Loc" required />
+        <br />
+        <button class="btn btn-info">Actualizar</button>
+    </form>
+    <h2>
+        @ViewData["MENSAJE"]
+    </h2>
+}
+else
+{
+    <h1>
+        Departamento no encontrado
+    </h1>
+}
